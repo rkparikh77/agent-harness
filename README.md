@@ -1,4 +1,6 @@
-# agent-harness
+# agent-harness: Sandboxed LLM Coding-Agent Harness with Verification Gate
+
+**Agentic AI infrastructure in about 375 lines of Python: a tool-calling agent loop for local open-weight LLMs, OS-level sandboxing, and a hidden-test evaluation benchmark that measures whether the agent actually fixed the bug.**
 
 A coding agent in about 375 lines of Python: a model, four tools and a loop, plus the parts a real harness needs and a toy one skips. It runs on local open-weight models, sandboxes the code the agent writes, and is graded on tests the agent never sees.
 
@@ -17,6 +19,12 @@ The task: "A failed transfer still takes money out of the sender's account. Fix 
 ```
 
 That is a real trace (`results/gpt-oss-20b-verify/bank_transfer.jsonl`). At step 5 the model declared victory with a fix that broke a different test. The harness checked for itself and sent it back.
+
+## Highlights
+
+- **Verification gate:** re-runs the tests when the model claims success, lifting gpt-oss-20b from 6/8 to 7/8 tasks solved on hidden-test bug-fix tasks.
+- **Security:** path jail plus OS-level sandbox for every command the agent writes.
+- **Evaluation harness:** tasks graded by tests the agent never sees, with full JSONL traces.
 
 ## Results
 
